@@ -6,18 +6,42 @@ import { useState } from 'react'
 import EyeOff from '../Icons/EyeOff'
 import EyeOn from '../Icons/EyeOn'
 import DefaultButton from '../Buttons/DefaultButton'
+import { AuthService } from '../../serices/auth-service'
+import { useNavigate } from 'react-router-dom'
+import { setUserAtom } from '../../stores/userAtoms'
 
 const LoginForm = () => {
   const [, setStep] = useAtom(setStepAtom)
+  const [, setUser] = useAtom(setUserAtom)
 
   const [seePassword, setSeePassword] = useState(false)
   const [loginData, setloginData] = useState({ email: '', password: '' })
+
+  const navigate = useNavigate()
 
   const handleChangeFormData = (field: 'email' | 'password', value: string) => {
     setloginData((prevData) => ({
       ...prevData,
       [field]: value
     }))
+  }
+
+  const login = async () => {
+    try {
+      const data = await AuthService.authUser(loginData)
+
+      if (data.user) {
+        setUser(data.user)
+        setTimeout(() => {
+          localStorage.setItem('token', data?.token ?? '')
+          navigate('/')
+        }, 2000)
+      }
+
+    } catch (e) {
+      console.error('e', e)
+      // toast
+    }
   }
 
   return (
@@ -32,7 +56,7 @@ const LoginForm = () => {
 
       <div className={styles.buttons}>
         <DefaultButton text='registrar' onClick={() => setStep(0)} />
-        <DefaultButton text='login' onClick={() => alert('feito login')} classes={styles.primary} />
+        <DefaultButton text='login' onClick={() => login()} classes={styles.primary} />
       </div>
 
     </div>
