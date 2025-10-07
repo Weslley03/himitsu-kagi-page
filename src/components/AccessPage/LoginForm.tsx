@@ -9,6 +9,8 @@ import DefaultButton from '../Buttons/DefaultButton'
 import { AuthService } from '../../serices/auth-service'
 import { useNavigate } from 'react-router-dom'
 import { setUserAtom } from '../../stores/userAtoms'
+import { useToast } from '../../contexts/ToastContext'
+import { AxiosError } from 'axios'
 
 const LoginForm = () => {
   const [, setStep] = useAtom(setStepAtom)
@@ -18,6 +20,7 @@ const LoginForm = () => {
   const [loginData, setloginData] = useState({ email: '', password: '' })
 
   const navigate = useNavigate()
+  const { addToast } = useToast()
 
   const handleChangeFormData = (field: 'email' | 'password', value: string) => {
     setloginData((prevData) => ({
@@ -31,6 +34,7 @@ const LoginForm = () => {
       const data = await AuthService.authUser(loginData)
 
       if (data.user) {
+        addToast('user authenticate!', 'success', 2000)
         setUser(data.user)
         setTimeout(() => {
           localStorage.setItem('token', data?.token ?? '')
@@ -40,7 +44,11 @@ const LoginForm = () => {
 
     } catch (e) {
       console.error('e', e)
-      // toast
+      if (e instanceof AxiosError) {
+        addToast(`Dam! ${e.response?.data?.message}`, 'error')
+      } else {
+        addToast('Dam! We had a problem. try again later.', 'error')
+      }
     }
   }
 
