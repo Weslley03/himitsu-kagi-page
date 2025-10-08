@@ -35,16 +35,16 @@ const LoginForm = () => {
 
       if (data.user) {
         addToast('user authenticate!', 'success', 2000)
+        localStorage.setItem('token', data?.token ?? '')
         setUser(data.user)
         setTimeout(() => {
-          localStorage.setItem('token', data?.token ?? '')
           navigate('/')
         }, 2000)
       }
 
     } catch (e) {
       console.error('e', e)
-      if (e instanceof AxiosError) {
+      if (e instanceof AxiosError && e.code !== 'ERR_NETWORK') {
         addToast(`Dam! ${e.response?.data?.message}`, 'error')
       } else {
         addToast('Dam! We had a problem. try again later.', 'error')

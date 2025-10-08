@@ -1,12 +1,9 @@
-import { useAtom } from "jotai";
 import { Navigate, Outlet } from "react-router-dom";
-import { userAtom } from "../stores/userAtoms";
+import { AuthService } from "../serices/auth-service";
 
 const PrivateRoute = () => {
-  const [user] = useAtom(userAtom)
-
-  const isAuthenticated = !!user
-
+  const token = localStorage.getItem('token')
+  const isAuthenticated = AuthService.validateToken(token)
   return isAuthenticated ? <Outlet /> : <Navigate to="/access" replace />;
 }
 

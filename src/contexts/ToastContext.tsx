@@ -18,7 +18,9 @@ export const ToastProvider: React.FC<ToastProviderProps> = ({
   }, [])
 
   const addToast = useCallback((message: string, type: Toast['type'] = 'info', duration = 3000) => {
-    const id = Math.random().toString(36).substring(2, 9)
+    const id = `${message.toLowerCase()}${type}`.replace(/\s+/g, '_')
+    if (id === toasts[0]?.id) return
+
     const newToast: Toast = { id, message, type, duration }
 
     setToasts([newToast])
@@ -28,7 +30,7 @@ export const ToastProvider: React.FC<ToastProviderProps> = ({
         removeToast(id)
       }, duration)
     }
-  }, [removeToast])
+  }, [toasts, removeToast])
 
   return (
     <ToastContext.Provider value={{ toasts, addToast, removeToast }}>
