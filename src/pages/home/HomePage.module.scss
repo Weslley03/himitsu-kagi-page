@@ -1,0 +1,61 @@
+.homePage {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  
+  .titleSection {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid white;
+
+    .setupButton {
+      margin-top: 6px;
+      cursor: pointer;
+    }
+  }
+
+  .passwordSection {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    border: 1px solid white;
+    padding: 12px;
+    width: 60%;    
+
+    .header {
+      display: flex;
+      gap: 22px;
+    }
+
+    .content {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      
+      .item {
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+        padding: 12px;
+        border-bottom: 1px solid white;
+
+        .itemTitle {
+          display: flex;
+        }
+
+        .openPasswordButton {
+          display: flex;
+          margin-left: auto;
+          cursor: pointer;
+        }
+      }
+    }
+  }
+}
