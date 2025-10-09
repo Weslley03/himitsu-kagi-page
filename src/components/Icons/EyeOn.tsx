@@ -1,9 +1,5 @@
 import React from "react"
-
-type IconProps = {
-  size?: number
-  color?: string
-}
+import type { IconProps } from "./IconProps"
 
 const EyeOn: React.FC<IconProps> = ({ size = 19, color = "currentColor" }) => (
   <svg
