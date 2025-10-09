@@ -1,3 +1,4 @@
+import SetupIcon from '../../components/Icons/SetupIcon'
 import styles from './HomePage.module.scss'
 
 const HomePage = () => {
@@ -7,7 +8,7 @@ const HomePage = () => {
       {/* title-section */}
       <div className={styles.titleSection}>
         <h1> password manager </h1>
-        <div className={styles.setupButton}> setup-button </div>
+        <div className={styles.setupButton}> <SetupIcon /> </div>
       </div>
 
       {/* password-section */}
