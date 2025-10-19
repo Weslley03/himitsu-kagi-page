@@ -1,0 +1,17 @@
+.item {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 14px;
+  border-bottom: 1px solid white;
+
+  .itemTitle {
+    display: flex;
+  }
+
+  .openPasswordButton {
+    display: flex;
+    margin-left: auto;
+    cursor: pointer;
+  }
+}
